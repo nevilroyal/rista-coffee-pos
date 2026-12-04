@@ -1,0 +1,19 @@
+{
+  "name": "rista-coffee-pro",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -c \"green,blue,yellow\" -n \"CLIENT,SERVER,AI\" \"npm run dev:client\" \"npm run dev:server\" \"cd ai-service && python -m uvicorn main:app --reload --port 8000\"",
+    "dev:client": "npm run dev --workspace client",
+    "dev:server": "npm run dev --workspace server",
+    "dev:ai": "cd ai-service && python -m uvicorn main:app --reload --port 8000",
+    "install:all": "npm install --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
